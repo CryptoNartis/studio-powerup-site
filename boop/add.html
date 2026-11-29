@@ -49,6 +49,8 @@
 <script>
 (function(){
   var q = new URLSearchParams(location.search), c = String(q.get('c') || q.get('invite') || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+  // Oct 20 (founder: "Links to the Chet to join too"): a group link (&g=TOKEN) joins the group too, and the sharer is a friend at once
+  var g = String(q.get('g') || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 16); if (g.length < 8) g = '';
   var fr = /^fr/i.test(navigator.language || ''), $ = function(id){ return document.getElementById(id); };
   if (fr){ document.documentElement.lang = 'fr';
     $('t').textContent = 'Sois mon ami dans Boop the Blob !'; $('s').textContent = 'Ouvre Boop et on est amis.';
@@ -56,10 +58,16 @@
     $('s1').innerHTML = 'Touche <b>Télécharge-le sur l’App Store</b> : on copie ton invitation.';
     $('s2').innerHTML = 'Ouvre Boop et touche <b>Coller l’invitation</b>. Vous êtes amis tout de suite !'; }
   if (c.length !== 6) return;
-  $('code').textContent = c; $('open').href = 'boop://add/' + c;
-  setTimeout(function(){ location.href = 'boop://add/' + c; }, 300); // opens the game right away when it is installed
+  if (g){ document.title = fr ? 'Rejoins mon groupe dans Boop the Blob' : 'Join my group in Boop the Blob';
+    $('t').textContent = fr ? 'Rejoins mon groupe dans Boop the Blob !' : 'Join my group in Boop the Blob!';
+    $('s').textContent = fr ? 'Ouvre Boop pour rejoindre le groupe : on sera amis aussi.' : 'Open Boop to join the group. We’ll be friends too.';
+    $('open').textContent = fr ? 'Rejoindre le groupe' : 'Join the group';
+    $('s2').innerHTML = fr ? 'Ouvre Boop et touche <b>Coller l’invitation</b>. Tu rejoins le groupe tout de suite !' : 'Open Boop and tap <b>Paste invite</b>. You join the group right away!'; }
+  var link = g ? 'boop://join/' + g + '?c=' + c : 'boop://add/' + c;
+  $('code').textContent = c; $('open').href = link;
+  setTimeout(function(){ location.href = link; }, 300); // opens the game right away when it is installed
   // not installed: the App Store drops the link, so the invite goes to the clipboard and Boop asks to paste it on the first screens
-  $('get').addEventListener('click', function(){ try { navigator.clipboard.writeText('Boop invite ' + c); } catch(e){} });
+  $('get').addEventListener('click', function(){ try { navigator.clipboard.writeText('Boop invite ' + c + (g ? ' ' + g : '')); } catch(e){} });
 })();
 </script>
 </body>
