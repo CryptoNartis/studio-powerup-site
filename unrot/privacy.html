@@ -1,0 +1,93 @@
+<!-- DRAFT: pending legal review -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UnRot: Privacy Policy</title>
+<meta name="description" content="How UnRot, a Pocket Gremlin app by Studio Power-Up LLC, handles your data.">
+<meta name="robots" content="noindex">
+<link rel="canonical" href="https://games.studio-powerup.com/unrot/privacy.html">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="icon-256.png">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="../"><span class="mark" aria-hidden="true">👾</span>Studio Power-Up</a>
+  </div>
+</header>
+
+<main class="wrap doc">
+  <h1>Privacy Policy: UnRot</h1>
+  <p class="meta">Last updated: December 15, 2026</p>
+
+  <p>UnRot is a Pocket Gremlin app by Studio Power-Up LLC. This page says what the app keeps, where it goes, and how you delete it.</p>
+
+  <section class="tldr" aria-labelledby="tldr">
+    <h2 id="tldr">The short version</h2>
+    <ul>
+      <li>You can use UnRot without signing in and without giving a name or an email.</li>
+      <li>No ads, no tracking across other apps or sites, no third-party analytics, and we never sell your data.</li>
+      <li>"Delete my data" on the You tab removes what our server holds about you.</li>
+    </ul>
+  </section>
+
+  <h2>What stays on your phone</h2>
+  <p>Your reading progress, practice cards, settings and reminders are stored on your phone. Reminders are local notifications; we do not use push notifications and hold no push token.</p>
+  <p>If you add your own AI provider key, it is stored in the iOS Keychain on this device only. It is never sent to our server.</p>
+
+  <h2>What our server receives</h2>
+  <p><b>An install id.</b> The app creates a random id the first time it opens and sends it with each request. It is not your name, your Apple ID or a device identifier. We use it to keep usage records apart, limit request rates, and find your rows when you ask us to delete them.</p>
+  <p><b>An anonymous account id.</b> On first launch the app creates an anonymous account on our server, with no name or email. It lets the app call the server. When the app starts, it also gives this id to RevenueCat, our subscription service, so a purchase can be matched to you.</p>
+  <p><b>Usage events.</b> The app records events such as "finished a read", "saw the paywall" or "purchase result", with numbers like seconds read. Events never hold the text you read, your questions or any key. We delete raw events after 12 months.</p>
+  <p><b>Reports.</b> If you report a read or an AI answer, we receive your reason, your optional note, and, for an AI answer or a private read, the text you chose to send, with your install id.</p>
+  <p><b>If you sign in with Apple (optional).</b> Signing in attaches your Apple account to the anonymous one. We receive the email Apple shares (you can choose Apple's private relay address). Signed in, the app keeps one backup snapshot of your progress on our server so you can restore it on a new phone. The backup never holds your provider keys.</p>
+  <p><b>If you subscribe to Pro.</b> Apple handles the payment; we never see your card. RevenueCat receives your purchase status, tied to your account id, so the app knows you are Pro.</p>
+  <p><b>AI help.</b></p>
+  <ul>
+    <li>With Pro, when you ask a question or check an answer, the app sends the read's text, its sources and your question to our server, which passes them to our AI provider (Anthropic) to write the reply. Our server does not store your question or the reply; it records the cost of the call against your account so spending limits work.</li>
+    <li>With your own key, your phone sends the request straight to the provider you chose (Anthropic, OpenAI, Google Gemini or OpenRouter). It does not pass through our server, and that provider's own terms apply.</li>
+  </ul>
+  <p><b>Server logs.</b> Like any web service, our hosting and sign-in provider records the network address and device type of requests and sign-in sessions for a limited time, for security and debugging.</p>
+
+  <h2>Who processes data for us</h2>
+  <ul>
+    <li>Supabase: database, sign-in and server hosting, in the EU (Paris).</li>
+    <li>RevenueCat: subscription status.</li>
+    <li>Apple: Sign in with Apple, payments, TestFlight and the App Store.</li>
+    <li>Anthropic: writes AI replies for Pro.</li>
+    <li>Expo: delivers app updates; it receives your app version and device platform when the app checks for an update.</li>
+  </ul>
+  <p>We share data with no one else, unless the law requires it.</p>
+
+  <h2 id="delete">Deleting your data</h2>
+  <p>Open the <b>You</b> tab and tap <b>Delete my data</b> (it reads <b>Delete account</b> if you are signed in). This removes your usage events, reports, backup, spending records, your account (anonymous or Apple-linked) and your RevenueCat customer record. It works whether or not you signed in. Deleting the app removes what is on your phone.</p>
+  <p>Library content that has no link to you (the reads themselves, their sources) stays.</p>
+  <p>Cancelling a subscription is done in your Apple subscriptions; deleting your data does not cancel it.</p>
+
+  <h2>Your rights</h2>
+  <p>You can ask for a copy of your data, a correction or its deletion by writing to <a href="mailto:Anastase@studio-powerup.com">Anastase@studio-powerup.com</a>. If you are in the EU or the UK, you also have the right to complain to your data protection authority. We process the data above to run the app you asked for and, for usage events, on our legitimate interest in knowing which parts of the app work.</p>
+
+  <h2>Children</h2>
+  <p>UnRot is not directed at children under 13, and we do not knowingly collect data from them.</p>
+
+  <h2>Changes</h2>
+  <p>If this policy changes, we will update this page and its date.</p>
+
+  <h2>Contact</h2>
+  <p><a href="mailto:Anastase@studio-powerup.com">Anastase@studio-powerup.com</a></p>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <nav aria-label="Footer">
+      <a href="../">Studio Power-Up</a>
+      <a href="support.html">Support</a>
+      <a href="terms.html">Terms of use</a>
+      <a href="privacy.html">Privacy policy</a>
+    </nav>
+  </div>
+</footer>
+</body>
+</html>
